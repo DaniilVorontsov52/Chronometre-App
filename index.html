@@ -1,0 +1,162 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<title></title>
+		<meta name="description" content="" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="" />
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div class="cont">
+			<div class="box1">
+				<h1 class="col1">pomodoro</h1>
+			</div>
+			<div class="vvv"></div>
+			<div class="box2">
+				<p id="btn1" class="btn1">pomodoro</p>
+				<p id="btn2" class="btn2">short break</p>
+				<p id="btn3" class="btn3">long break</p>
+			</div>
+			<div class="vvv"></div>
+			<div class="box3">
+				<div id="bar" class="bar bar1">
+					<div class="center">
+						<div class="time">
+							<h1 id="time">20:00</h1>
+						</div>
+						<div class="res">
+							<p id="start">RESTART</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="vvv"></div>
+			<div class="box4">
+				<img id="sett" src="Shape (3).png" alt="" />
+			</div>
+		</div>
+		<dialog class="plate" id="plate">
+			<div class="cont2">
+				<div class="box11">
+					<h1>Settings</h1>
+					<img id="xxx" src="Group 5.png" alt="" />
+				</div>
+				<div class="line"></div>
+				<div class="box12">
+					<p>TIME (MINUTES)</p>
+				</div>
+				<div class="box13">
+					<div>
+						<label for="inp1">pomodoro</label>
+						<input type="number" id="inp1" class="inp" />
+					</div>
+					<div>
+						<label for="inp2">short break</label>
+						<input type="number" id="inp2" class="inp" />
+					</div>
+					<div>
+						<label for="inp3">long break</label>
+						<input type="number" id="inp3" class="inp" />
+					</div>
+				</div>
+				<div class="box14">
+					<div>
+						<p>FONT</p>
+					</div>
+					<div></div>
+				</div>
+				<div class="box15">
+					<div>
+						<p>COLOR</p>
+					</div>
+					<div class="cololo">
+						<div id="red" class="ccol1"></div>
+						<div id="blue" class="ccol2"></div>
+						<div id="viol" class="ccol3"></div>
+					</div>
+				</div>
+				<div class="box16">
+					<h1 class="app" id="app">Apply</h1>
+				</div>
+			</div>
+		</dialog>
+	</body>
+	<script>
+		const $sett = document.querySelector("#sett");
+		const $plate = document.querySelector("#plate");
+		const $app = document.querySelector("#app");
+		const $xxx = document.querySelector("#xxx");
+		const $viol = document.querySelector("#viol");
+		const $red = document.querySelector("#red");
+		const $blue = document.querySelector("#blue");
+		const $bar = document.querySelector("#bar");
+		const $time = document.querySelector("#time");
+		const $start = document.querySelector("#start");
+		const $btn1 = document.querySelector("#btn1");
+		const $btn2 = document.querySelector("#btn2");
+		const $btn3 = document.querySelector("#btn3");
+
+		$sett.addEventListener("click", () => {
+			$plate.showModal();
+			openCheck($plate);
+		});
+
+		$app.addEventListener("click", () => {
+			$plate.showModal();
+			$plate.close();
+		});
+
+		$xxx.addEventListener("click", () => {
+			$plate.showModal();
+			$plate.close();
+		});
+
+		$blue.addEventListener("click", () => {
+			$bar.classList.add("bar2");
+			$bar.classList.remove("bar1");
+			$bar.classList.remove("bar3");
+		});
+
+		$red.addEventListener("click", () => {
+			$bar.classList.add("bar1");
+			$bar.classList.remove("bar3");
+			$bar.classList.remove("bar2");
+		});
+
+		$viol.addEventListener("click", () => {
+			$bar.classList.add("bar3");
+			$bar.classList.remove("bar1");
+			$bar.classList.remove("bar2");
+		});
+
+		$btn1.addEventListener("click", () => {
+            $btn1.classList.remove("btn1");
+			$btn1.classList.add("btnactiv");
+			$btn2.classList.remove("btnactiv");
+            $btn2.classList.add("btn2");
+            $btn3.classList.remove("btnactiv");
+			$btn3.classList.add("btn3");
+		});
+
+        $btn2.addEventListener("click", () => {
+            $btn2.classList.remove("btn2");
+			$btn2.classList.add("btnactiv");
+			$btn1.classList.remove("btnactiv");
+            $btn1.classList.add("btn1");
+            $btn3.classList.remove("btnactiv");
+			$btn3.classList.add("btn3");
+		});
+
+        $btn3.addEventListener("click", () => {
+            $btn3.classList.remove("btn3");
+			$btn3.classList.add("btnactiv");
+			$btn2.classList.remove("btnactiv");
+            $btn2.classList.add("btn2");
+            $btn1.classList.remove("btnactiv");
+			$btn1.classList.add("btn1");
+		});
+	</script>
+</html>
